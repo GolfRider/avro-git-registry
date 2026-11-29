@@ -246,3 +246,16 @@ nullable record.
   copy. `TestSchemasMatchKit` fails if the copies drift.
 - The end-to-end run (7 messages, DLQ contents byte for byte, restart sees
   nothing new) takes about 5.5 s on a laptop.
+
+## Java interoperability, 2026-11-29
+
+- Plain Apache Avro 1.12.2 for Java (`BinaryMessageEncoder` /
+  `BinaryMessageDecoder`, `SchemaNormalization`, `JsonDecoder`) matches all
+  5 vectors: canonical form, fingerprint, encoded bytes and decoded value.
+- Negative check: changing one byte of a vector's `message_hex` makes both the
+  encode and decode checks fail (exit 1).
+- No build tool: `java File.java` with 5 jars downloaded from Maven Central and
+  pinned by SHA-256. The Jackson and SLF4J jars match Central's published
+  SHA-256 files; Central publishes only SHA-1 for the Avro jar, and that
+  matched. `-Dslf4j.internal.verbosity=ERROR` hides SLF4J's "no providers"
+  warning.

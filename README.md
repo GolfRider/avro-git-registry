@@ -145,7 +145,9 @@ retired major is rejected as `unknown_fingerprint`; it is never mis-decoded.
   Parsing Canonical Form, CRC-64-AVRO and plain Avro binary.
 - [testdata/vectors](testdata/vectors) holds schemas, values (in Avro's JSON
   encoding) and the exact message bytes, so any implementation can prove it
-  matches.
+  matches. [examples/java](examples/java) proves it for plain Apache Avro
+  (Java): same canonical form, fingerprints and message bytes, in both
+  directions (CI checks it).
 
 ## Operations
 

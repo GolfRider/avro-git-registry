@@ -52,3 +52,14 @@ jobs:
         run: docker compose up -d --wait
       - name: Integration test
         run: go test -race -tags integration -count=1 -timeout 120s ./kafka
+
+  java-interop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Plain Apache Avro (Java) matches the Go vectors
+        run: timeout 300 examples/java/run.sh
