@@ -191,3 +191,7 @@ go test ./avroschema -run TestCrossLanguageVectors -update   # only to regenerat
 ```
 
 Findings and benchmark numbers: [docs/NOTES.md](docs/NOTES.md).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
