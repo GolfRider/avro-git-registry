@@ -1,0 +1,57 @@
+{
+  "description": "Every primitive type, including negative and large numbers and non-ASCII text.",
+  "schema": {
+    "type": "record",
+    "name": "Primitives",
+    "namespace": "vectors.v1",
+    "eventType": "VECTORS.PRIMITIVES",
+    "fields": [
+      {
+        "name": "b",
+        "type": "boolean"
+      },
+      {
+        "name": "i",
+        "type": "int"
+      },
+      {
+        "name": "l",
+        "type": "long"
+      },
+      {
+        "name": "f",
+        "type": "float"
+      },
+      {
+        "name": "d",
+        "type": "double"
+      },
+      {
+        "name": "s",
+        "type": "string"
+      },
+      {
+        "name": "by",
+        "type": "bytes"
+      },
+      {
+        "name": "n",
+        "type": "null"
+      }
+    ]
+  },
+  "value": {
+    "b": true,
+    "i": -2147483648,
+    "l": 9007199254740993,
+    "f": 1.5,
+    "d": -0.25,
+    "s": "héllo ✓",
+    "by": "\u0000ÿ",
+    "n": null
+  },
+  "canonical": "{\"name\":\"vectors.v1.Primitives\",\"type\":\"record\",\"fields\":[{\"name\":\"b\",\"type\":\"boolean\"},{\"name\":\"i\",\"type\":\"int\"},{\"name\":\"l\",\"type\":\"long\"},{\"name\":\"f\",\"type\":\"float\"},{\"name\":\"d\",\"type\":\"double\"},{\"name\":\"s\",\"type\":\"string\"},{\"name\":\"by\",\"type\":\"bytes\"},{\"name\":\"n\",\"type\":\"null\"}]}",
+  "fingerprint": "4142fddd39301f44",
+  "fingerprint_long": "4702600087517273924",
+  "message_hex": "c301441f3039ddfd424101ffffffff0f82808080808080200000c03f000000000000d0bf1468c3a96c6c6f20e29c930400ff"
+}

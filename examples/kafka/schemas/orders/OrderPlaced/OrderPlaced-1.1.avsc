@@ -1,0 +1,14 @@
+{
+  "type": "record",
+  "name": "OrderPlaced",
+  "namespace": "com.example.orders.v1",
+  "eventType": "ORDER.PLACED",
+  "doc": "A customer placed an order.",
+  "fields": [
+    {"name": "orderId", "type": "string"},
+    {"name": "customerId", "type": "string"},
+    {"name": "totalCents", "type": "long", "doc": "Order total in cents."},
+    {"name": "placedAt", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "note", "type": ["null", "string"], "default": null, "doc": "Added in 1.1."}
+  ]
+}

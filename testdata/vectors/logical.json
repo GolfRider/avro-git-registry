@@ -1,0 +1,67 @@
+{
+  "description": "Logical types. Values are in their underlying Avro JSON form (days, millis, micros, unscaled decimal bytes).",
+  "schema": {
+    "type": "record",
+    "name": "Logical",
+    "namespace": "vectors.v1",
+    "eventType": "VECTORS.LOGICAL",
+    "fields": [
+      {
+        "name": "date",
+        "type": {
+          "type": "int",
+          "logicalType": "date"
+        }
+      },
+      {
+        "name": "tms",
+        "type": {
+          "type": "int",
+          "logicalType": "time-millis"
+        }
+      },
+      {
+        "name": "tsms",
+        "type": {
+          "type": "long",
+          "logicalType": "timestamp-millis"
+        }
+      },
+      {
+        "name": "tsus",
+        "type": {
+          "type": "long",
+          "logicalType": "timestamp-micros"
+        }
+      },
+      {
+        "name": "dec",
+        "type": {
+          "type": "bytes",
+          "logicalType": "decimal",
+          "precision": 9,
+          "scale": 2
+        }
+      },
+      {
+        "name": "uuid",
+        "type": {
+          "type": "string",
+          "logicalType": "uuid"
+        }
+      }
+    ]
+  },
+  "value": {
+    "date": 20000,
+    "tms": 3723004,
+    "tsms": 1764324672123,
+    "tsus": 1764324672123456,
+    "dec": "09",
+    "uuid": "123e4567-e89b-12d3-a456-426614174000"
+  },
+  "canonical": "{\"name\":\"vectors.v1.Logical\",\"type\":\"record\",\"fields\":[{\"name\":\"date\",\"type\":\"int\"},{\"name\":\"tms\",\"type\":\"int\"},{\"name\":\"tsms\",\"type\":\"long\"},{\"name\":\"tsus\",\"type\":\"long\"},{\"name\":\"dec\",\"type\":\"bytes\"},{\"name\":\"uuid\",\"type\":\"string\"}]}",
+  "fingerprint": "4d96cefa1a6fa1cf",
+  "fingerprint_long": "5590883561007718863",
+  "message_hex": "c301cfa16f1aface964dc0b802f8bbc603f689909fd96680c9cd959ba9a2060430394831323365343536372d653839622d313264332d613435362d343236363134313734303030"
+}

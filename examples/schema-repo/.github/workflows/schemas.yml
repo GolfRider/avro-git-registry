@@ -1,0 +1,60 @@
+# Sample CI for a schema repository (DESIGN.md Sections 5 and 14).
+# Copy .github/ and scripts/ into your schema repo; schemas live in schemas/.
+#
+# Pull requests: `avro-git-registry check` (all load rules) plus the
+# immutable-files rule. Merges to main: release a versioned schema bundle
+# that services pin and upgrade like any dependency.
+#
+# Protect main (require this workflow, no direct pushes) so every change
+# goes through the PR checks.
+name: schemas
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+env:
+  # Pin the CLI to a released version.
+  CLI: github.com/GolfRider/avro-git-registry/cmd/avro-git-registry@latest
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the immutability check needs the base branch history
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - run: go install "$CLI"
+      - name: Load rules (L1-L14)
+        run: avro-git-registry check schemas
+      - name: Released files are immutable
+        if: github.event_name == 'pull_request'
+        run: scripts/check-immutable.sh "origin/${{ github.base_ref }}" schemas
+
+  release:
+    if: github.event_name == 'push'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - run: go install "$CLI"
+      - name: Build bundle (schemas + fingerprint manifest)
+        run: |
+          find schemas -name '*.avsc' | LC_ALL=C sort | xargs avro-git-registry fingerprint > manifest.txt
+          tar czf schemas-bundle.tar.gz schemas manifest.txt
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="bundle-v${{ github.run_number }}"
+          gh release create "$tag" schemas-bundle.tar.gz manifest.txt \
+            --title "$tag" --notes "Schema bundle from ${GITHUB_SHA}."

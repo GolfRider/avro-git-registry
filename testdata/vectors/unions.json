@@ -1,0 +1,60 @@
+{
+  "description": "Nullable unions, both branches. Union values use Avro JSON tagging.",
+  "schema": {
+    "type": "record",
+    "name": "Unions",
+    "namespace": "vectors.v1",
+    "eventType": "VECTORS.UNIONS",
+    "fields": [
+      {
+        "name": "a",
+        "type": [
+          "null",
+          "string"
+        ],
+        "default": null
+      },
+      {
+        "name": "b",
+        "type": [
+          "null",
+          "string"
+        ],
+        "default": null
+      },
+      {
+        "name": "c",
+        "type": [
+          "null",
+          "long",
+          {
+            "type": "record",
+            "name": "Point",
+            "fields": [
+              {
+                "name": "x",
+                "type": "int"
+              }
+            ]
+          }
+        ],
+        "default": null
+      }
+    ]
+  },
+  "value": {
+    "a": null,
+    "b": {
+      "string": "x"
+    },
+    "c": {
+      "vectors.v1.Point": {
+        "x": 7
+      }
+    }
+  },
+  "canonical": "{\"name\":\"vectors.v1.Unions\",\"type\":\"record\",\"fields\":[{\"name\":\"a\",\"type\":[\"null\",\"string\"]},{\"name\":\"b\",\"type\":[\"null\",\"string\"]},{\"name\":\"c\",\"type\":[\"null\",\"long\",{\"name\":\"vectors.v1.Point\",\"type\":\"record\",\"fields\":[{\"name\":\"x\",\"type\":\"int\"}]}]}]}",
+  "fingerprint": "680949f4c59be5df",
+  "fingerprint_long": "7496604370371077599",
+  "message_hex": "c301dfe59bc5f449096800020278040e"
+}

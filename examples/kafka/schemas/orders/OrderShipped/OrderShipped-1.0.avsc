@@ -1,0 +1,11 @@
+{
+  "type": "record",
+  "name": "OrderShipped",
+  "namespace": "com.example.orders.v1",
+  "eventType": "ORDER.SHIPPED",
+  "fields": [
+    {"name": "orderId", "type": "string"},
+    {"name": "carrier", "type": {"type": "enum", "name": "Carrier", "symbols": ["DHL", "UPS", "OTHER"]}},
+    {"name": "shippedAt", "type": {"type": "long", "logicalType": "timestamp-millis"}}
+  ]
+}

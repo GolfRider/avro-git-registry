@@ -1,0 +1,95 @@
+{
+  "description": "Enum, fixed, array of records, map, nested record.",
+  "schema": {
+    "type": "record",
+    "name": "Complex",
+    "namespace": "vectors.v1",
+    "eventType": "VECTORS.COMPLEX",
+    "fields": [
+      {
+        "name": "e",
+        "type": {
+          "type": "enum",
+          "name": "Color",
+          "symbols": [
+            "RED",
+            "GREEN",
+            "BLUE"
+          ]
+        }
+      },
+      {
+        "name": "fx",
+        "type": {
+          "type": "fixed",
+          "name": "Id4",
+          "size": 4
+        }
+      },
+      {
+        "name": "lines",
+        "type": {
+          "type": "array",
+          "items": {
+            "type": "record",
+            "name": "Line",
+            "fields": [
+              {
+                "name": "sku",
+                "type": "string"
+              },
+              {
+                "name": "qty",
+                "type": "int"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "tags",
+        "type": {
+          "type": "map",
+          "values": "long"
+        }
+      },
+      {
+        "name": "inner",
+        "type": {
+          "type": "record",
+          "name": "Inner",
+          "fields": [
+            {
+              "name": "color",
+              "type": "Color"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "value": {
+    "e": "BLUE",
+    "fx": "\u0001\u0002\u0003\u0004",
+    "lines": [
+      {
+        "sku": "A",
+        "qty": 1
+      },
+      {
+        "sku": "B",
+        "qty": -2
+      }
+    ],
+    "tags": {
+      "k": 300
+    },
+    "inner": {
+      "color": "RED"
+    }
+  },
+  "canonical": "{\"name\":\"vectors.v1.Complex\",\"type\":\"record\",\"fields\":[{\"name\":\"e\",\"type\":{\"name\":\"vectors.v1.Color\",\"type\":\"enum\",\"symbols\":[\"RED\",\"GREEN\",\"BLUE\"]}},{\"name\":\"fx\",\"type\":{\"name\":\"vectors.v1.Id4\",\"type\":\"fixed\",\"size\":4}},{\"name\":\"lines\",\"type\":{\"type\":\"array\",\"items\":{\"name\":\"vectors.v1.Line\",\"type\":\"record\",\"fields\":[{\"name\":\"sku\",\"type\":\"string\"},{\"name\":\"qty\",\"type\":\"int\"}]}}},{\"name\":\"tags\",\"type\":{\"type\":\"map\",\"values\":\"long\"}},{\"name\":\"inner\",\"type\":{\"name\":\"vectors.v1.Inner\",\"type\":\"record\",\"fields\":[{\"name\":\"color\",\"type\":\"vectors.v1.Color\"}]}}]}",
+  "fingerprint": "f84a4c350026edad",
+  "fingerprint_long": "-555547813507306067",
+  "message_hex": "c301aded2600354c4af80401020304040241020242030002026bd8040000"
+}
