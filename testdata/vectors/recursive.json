@@ -1,0 +1,36 @@
+{
+  "description": "A recursive type (linked list).",
+  "schema": {
+    "type": "record",
+    "name": "Node",
+    "namespace": "vectors.v1",
+    "eventType": "VECTORS.NODE",
+    "fields": [
+      {
+        "name": "v",
+        "type": "int"
+      },
+      {
+        "name": "next",
+        "type": [
+          "null",
+          "Node"
+        ],
+        "default": null
+      }
+    ]
+  },
+  "value": {
+    "v": 1,
+    "next": {
+      "vectors.v1.Node": {
+        "v": 2,
+        "next": null
+      }
+    }
+  },
+  "canonical": "{\"name\":\"vectors.v1.Node\",\"type\":\"record\",\"fields\":[{\"name\":\"v\",\"type\":\"int\"},{\"name\":\"next\",\"type\":[\"null\",\"vectors.v1.Node\"]}]}",
+  "fingerprint": "160c4feaa3529455",
+  "fingerprint_long": "1588732637735982165",
+  "message_hex": "c301559452a3ea4f0c1602020400"
+}

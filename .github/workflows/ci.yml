@@ -1,0 +1,54 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Build
+        run: go build ./...
+      - name: Vet
+        run: go vet ./...
+      - name: Format
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+      - name: Test (race)
+        run: go test -race ./...
+      - name: Fuzz smoke
+        run: |
+          go test -run='^$' -fuzz=FuzzParseHeader -fuzztime=30s ./avroschema
+          go test -run='^$' -fuzz=FuzzDecode -fuzztime=30s ./avroschema
+      - name: Staticcheck
+        run: go run honnef.co/go/tools/cmd/staticcheck@latest ./...
+
+  examples:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: examples/go.mod
+          cache-dependency-path: examples/go.sum
+      - name: Build
+        run: go build -o /dev/null ./...
+      - name: Vet
+        run: go vet ./... && go vet -tags integration ./...
+      - name: Test (race)
+        run: go test -race ./...
+      - name: Staticcheck
+        run: go run honnef.co/go/tools/cmd/staticcheck@latest -tags integration ./...
+      - name: Start Redpanda
+        working-directory: examples/kafka
+        run: docker compose up -d --wait
+      - name: Integration test
+        run: go test -race -tags integration -count=1 -timeout 120s ./kafka
