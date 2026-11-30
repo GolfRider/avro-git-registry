@@ -11,7 +11,7 @@ Read the section for the current phase before writing any code.
 If the code and the spec disagree, stop and ask me. Do not silently change either.
 
 ## Current phase
-Phase 0 (spike). I update this line when a phase is done.
+v1 complete (phases 0–6, released as v0.1.0). Next: optional "Later" items (DESIGN.md Section 12). I update this line when a phase is done.
 
 ## How we work
 - One phase at a time (see DESIGN.md Section 12). Do not start the next phase
